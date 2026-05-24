@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <input type="checkbox" id="menu-toggle">
+    <label class="menu-btn abrir-menu" for="menu-toggle">☰</label>
+    <label class="menu-btn fechar-menu" for="menu-toggle">✕</label>
+
+    <header>
+        <h1>Projeto Web</h1>
+        <ul>
+            <li><a href="index.html">Voltar</a></li>
+            <li><a href="estilo2.html">Estilo 2</a></li>
+        </ul>
+    </header>
+
+    <section>
+        <h2>Login</h2>
+        <form action="/login" method="post">
+            <label for="username">Usuário:</label><br>
+            <input type="text" id="username" name="username"><br><br>
+
+            <label for="password">Senha:</label><br>
+            <input type="password" id="password" name="password"><br><br>
+
+            <input type="submit" value="Entrar">
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Projeto Web. Todos os direitos reservados.</p>
+    </footer>
+</body>
+
+</html>

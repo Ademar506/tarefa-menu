@@ -1,0 +1,318 @@
+/* ===== Variáveis de Tema ===== */
+:root {
+    --cor-primaria: #2c3e50;
+    --cor-secundaria: #3498db;
+    --cor-destaque: #e74c3c;
+    --cor-fundo: #ecf0f1;
+    --cor-fundo-claro: #ffffff;
+    --cor-texto: #2c3e50;
+    --cor-bordas: #bdc3c7;
+    --cor-linha: #f8f9fa;
+    --cor-acao: #e8f4f8;
+    --branco: #ffffff;
+
+    --font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-family-heading: 'Segoe UI', sans-serif;
+    --font-size-base: 16px;
+    --font-size-h1: 2.5rem;
+    --font-size-h2: 2rem;
+    --font-size-label: 1rem;
+}
+
+/* ===== Resetando os Estilos Globais ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    line-height: 1.6;
+}
+
+/* ===== Cabeçalho  e Navegação ===== */
+header {
+    background-color: var(--cor-primaria);
+    color: var(--branco);
+    padding: 1.5rem;
+    border-bottom: 3px solid var(--cor-secundaria);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-h1);
+    margin: 0;
+}
+
+/* Menu de navegação */
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+header ul li a {
+    color: var(--branco);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+header ul li a:hover {
+    color: var(--cor-secundaria);
+}
+
+/* ===== Checkbox Toggle (escondido) ===== */
+#menu-toggle {
+    display: none;
+}
+
+/* ===== Botões do Menu ===== */
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--branco);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.menu-btn:hover {
+    color: var(--cor-secundaria);
+}
+
+.fechar-menu {
+    display: none;
+}
+
+/* Mostrar menu aberto */
+#menu-toggle:checked~header ul {
+    display: flex;
+}
+
+#menu-toggle:checked~.fechar-menu {
+    display: block;
+}
+
+#menu-toggle:checked~.abrir-menu {
+    display: none;
+}
+
+/* ===== Responsivo - Menu Mobile ===== */
+@media (max-width: 768px) {
+    .abrir-menu {
+        display: block !important;
+    }
+
+    .fechar-menu {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1001;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header ul {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--cor-primaria);
+        padding-top: 4rem;
+        z-index: 1000;
+    }
+
+    #menu-toggle:checked~header ul {
+        display: flex !important;
+    }
+}
+
+/* ===== Seção===== */
+section {
+    margin: 2rem;
+    padding: 2rem;
+    background-color: var(--branco);
+    border: 2px solid var(--cor-bordas);
+    border-radius: 8px;
+}
+
+body.home-page section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+section h2 {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-h2);
+    margin-bottom: 1.5rem;
+    color: var(--cor-primaria);
+}
+
+section img {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid var(--cor-bordas);
+    border-radius: 8px;
+}
+
+/* ===== Formulários ===== */
+form {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--cor-bordas);
+    border-radius: 8px;
+    background-color: var(--branco);
+}
+
+label {
+    display: block;
+    font-size: var(--font-size-label);
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--cor-primaria);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--cor-bordas);
+    border-radius: 4px;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--cor-secundaria);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ===== Botões ===== */
+input[type="submit"],
+button {
+    padding: 0.8rem 1.5rem;
+    margin-right: 0.5rem;
+    margin-top: 1rem;
+    background-color: var(--cor-secundaria);
+    color: var(--branco);
+    border: none;
+    border-radius: 4px;
+    font-size: var(--font-size-label);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover,
+button:hover {
+    background-color: var(--cor-primaria);
+}
+
+button:hover {
+    background-color: var(--cor-destaque);
+}
+
+/* ===== Tabelas ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    border: 2px solid var(--cor-bordas);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table thead {
+    background-color: var(--cor-primaria);
+    color: var(--branco);
+}
+
+table th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    border: 1px solid var(--cor-bordas);
+}
+
+table td {
+    padding: 1rem;
+    border: 1px solid var(--cor-bordas);
+}
+
+table tbody tr:nth-child(even) {
+    background-color: var(--cor-linha);
+}
+
+table tbody tr:hover {
+    background-color: var(--cor-acao);
+}
+
+/* ===== Rodapé===== */
+footer {
+    background-color: var(--cor-primaria);
+    color: var(--branco);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    border-top: 3px solid var(--cor-secundaria);
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 768px) {
+    section {
+        margin: 1rem;
+        padding: 1rem;
+    }
+
+    form {
+        padding: 1rem;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+
+    table th,
+    table td {
+        padding: 0.6rem;
+    }
+
+    button {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+}

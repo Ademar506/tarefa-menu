@@ -1,0 +1,78 @@
+
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Projeto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <input type="checkbox" id="menu-toggle">
+    <label class="menu-btn abrir-menu" for="menu-toggle">☰</label>
+    <label class="menu-btn fechar-menu" for="menu-toggle">✕</label>
+
+    <header>
+        <h1>Projeto Web</h1>
+        <ul>
+            <li><a href="index.html">Voltar</a></li>
+            <li><a href="estilo2.html">Estilo 2</a></li>
+        </ul>
+    </header>
+
+    <section>
+        <h2>Cadastrar Projeto</h2>
+        <form action="/cadastrar" method="post">
+            <label for="nome">Nome do Projeto:</label><br>
+            <input type="text" id="nome" name="nome"><br><br>
+
+            <label for="descricao">Descrição:</label><br>
+            <textarea id="descricao" name="descricao"></textarea><br><br>
+
+            <input type="submit" value="Cadastrar">
+        </form>
+    </section>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Python</td>
+                <td>Logica de programação em Python.</td>
+                <td>
+                    <button>Editar</button>
+                    <button>Apagar</button>
+                </td>
+            </tr>
+            <tr>
+                <td>front end</td>
+                <td>Desenvolvimento de interfaces web.</td>
+                <td>
+                    <button>Editar</button>
+                    <button>Apagar</button>
+                </td>
+            </tr>
+                <tr>
+                <td>Back end</td>
+                <td>Trabalhando com node.js.</td>
+                <td>
+                    <button>Editar</button>
+                    <button>Apagar</button>
+                </td>
+        </tbody>
+    </table>
+
+
+    <footer>
+        <p>&copy; 2026 Projeto Web. Todos os direitos reservados.</p>
+    </footer>
+</body>
+
+</html>
